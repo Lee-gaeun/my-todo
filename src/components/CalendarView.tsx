@@ -14,7 +14,7 @@ import {
 } from 'date-fns';
 import { useTodoStore } from '../store/useTodoStore';
 import { formatKoreanDate, shiftDate } from '../utils/date';
-import { CheckIcon, ChevronLeftIcon, ChevronRightIcon } from './icons';
+import { CheckIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon } from './icons';
 import './CalendarView.css';
 
 const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
@@ -25,6 +25,9 @@ export function CalendarView() {
   const todos = useTodoStore((s) => s.todos);
 
   const [cursor, setCursor] = useState(() => new Date(selectedDate));
+  const [collapsed, setCollapsed] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(max-width: 430px)').matches
+  );
 
   const days = useMemo(() => {
     const start = startOfWeek(startOfMonth(cursor));
@@ -52,7 +55,7 @@ export function CalendarView() {
 
   return (
     <div className="calendar">
-      <div className="calendar__full">
+      <div className={`calendar__full ${collapsed ? 'is-collapsed' : ''}`}>
         <div className="calendar__header">
           <button
             className="calendar__nav"
@@ -68,6 +71,14 @@ export function CalendarView() {
             aria-label="다음 달"
           >
             <ChevronRightIcon size={16} />
+          </button>
+          <button
+            className="calendar__collapse-toggle"
+            onClick={() => setCollapsed(true)}
+            aria-label="달력 접기"
+            title="달력 접기"
+          >
+            <ChevronDownIcon size={13} className="calendar__collapse-icon is-up" />
           </button>
         </div>
 
@@ -127,13 +138,21 @@ export function CalendarView() {
         </div>
       </div>
 
-      <div className="calendar__compact">
+      <div className={`calendar__compact ${collapsed ? 'is-open' : ''}`}>
         <button className="calendar__compact-nav" onClick={() => goToDay(-1)} aria-label="이전 날">
           <ChevronLeftIcon size={16} />
         </button>
         <span className="calendar__compact-date">{formatKoreanDate(selectedDate)}</span>
         <button className="calendar__compact-nav" onClick={() => goToDay(1)} aria-label="다음 날">
           <ChevronRightIcon size={16} />
+        </button>
+        <button
+          className="calendar__expand-toggle"
+          onClick={() => setCollapsed(false)}
+          aria-label="달력 펼치기"
+          title="달력 펼치기"
+        >
+          <ChevronDownIcon size={13} />
         </button>
       </div>
     </div>

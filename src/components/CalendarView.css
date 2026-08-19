@@ -6,11 +6,43 @@
   padding: 22px;
 }
 
+.calendar__full.is-collapsed {
+  display: none;
+}
+
 .calendar__header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 6px;
   margin-bottom: 18px;
+}
+
+.calendar__title {
+  flex: 1;
+  text-align: center;
+}
+
+.calendar__collapse-toggle {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--text-faint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.calendar__collapse-toggle:hover {
+  background: var(--field-bg);
+  color: var(--text-soft);
+}
+
+.calendar__collapse-icon.is-up {
+  transform: rotate(180deg);
 }
 
 .calendar__title {
@@ -22,6 +54,7 @@
 }
 
 .calendar__nav {
+  flex-shrink: 0;
   width: 32px;
   height: 32px;
   border-radius: 50%;
@@ -186,6 +219,69 @@
 
 .calendar__compact {
   display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--white);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-soft);
+  padding: 12px 14px;
+}
+
+.calendar__compact.is-open {
+  display: flex;
+}
+
+.calendar__compact-date {
+  flex: 1;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  font-variant-numeric: tabular-nums;
+}
+
+.calendar__compact-nav {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: var(--primary-soft);
+  color: var(--on-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, transform 0.15s var(--ease-spring);
+}
+
+.calendar__compact-nav:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+.calendar__compact-nav:active {
+  transform: scale(0.9);
+}
+
+.calendar__expand-toggle {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--text-faint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.calendar__expand-toggle:hover {
+  background: var(--field-bg);
+  color: var(--text-soft);
 }
 
 @media (max-width: 380px) {
@@ -204,8 +300,9 @@
   }
 }
 
-/* Very narrow viewports: replace the full month grid with a single
-   selected-date bar so only the date and the todo list are visible. */
+/* Very narrow viewports: always show the compact selected-date bar so
+   only the date and the todo list are visible, regardless of the
+   manual expand/collapse toggle. */
 @media (max-width: 430px) {
   .calendar__full {
     display: none;
@@ -213,43 +310,9 @@
 
   .calendar__compact {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    background: var(--white);
-    border: 1px solid var(--card-border);
-    border-radius: var(--radius-xl);
-    box-shadow: var(--shadow-soft);
-    padding: 12px 14px;
   }
 
-  .calendar__compact-date {
-    font-size: 15px;
-    font-weight: 800;
-    letter-spacing: -0.015em;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .calendar__compact-nav {
-    flex-shrink: 0;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    border: none;
-    background: var(--primary-soft);
-    color: var(--on-primary);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background 0.15s ease, transform 0.15s var(--ease-spring);
-  }
-
-  .calendar__compact-nav:hover {
-    background: var(--primary);
-    color: #fff;
-  }
-
-  .calendar__compact-nav:active {
-    transform: scale(0.9);
+  .calendar__expand-toggle {
+    display: none;
   }
 }
