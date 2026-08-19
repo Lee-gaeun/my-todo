@@ -11,9 +11,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
-        name: '예쁜 투두',
-        short_name: '예쁜투두',
-        description: '오전/오후로 나눈 캘린더 투두와 습관 트래커',
+        name: 'Todo',
+        short_name: 'Todo',
+        description: '오전/오후로 나눈 캘린더 투두',
         theme_color: '#F599B2',
         background_color: '#FFF5F7',
         display: 'standalone',

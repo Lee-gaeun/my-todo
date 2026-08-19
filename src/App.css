@@ -19,36 +19,6 @@
   font-weight: 800;
 }
 
-.app__header-right {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.app__tabs {
-  display: flex;
-  background: var(--white);
-  border-radius: 999px;
-  padding: 4px;
-  box-shadow: var(--shadow-soft);
-}
-
-.app__tab {
-  border: none;
-  background: transparent;
-  padding: 8px 16px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--text-soft);
-  transition: background 0.15s ease, color 0.15s ease;
-}
-
-.app__tab.is-active {
-  background: var(--primary);
-  color: #fff;
-}
-
 .app__calendar-layout {
   display: flex;
   flex-direction: column;

@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import type { Habit, Period, ThemeName, Todo } from '../types';
+import type { Period, ThemeName, Todo } from '../types';
 
 function uid() {
   return Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
@@ -16,7 +16,6 @@ function todayStr() {
 
 interface StoreState {
   todos: Todo[];
-  habits: Habit[];
   theme: ThemeName;
   selectedDate: string;
 
@@ -24,10 +23,6 @@ interface StoreState {
   toggleTodo: (id: string) => void;
   deleteTodo: (id: string) => void;
   editTodo: (id: string, text: string) => void;
-
-  addHabit: (name: string) => void;
-  toggleHabitDate: (id: string, date: string) => void;
-  deleteHabit: (id: string) => void;
 
   setTheme: (theme: ThemeName) => void;
   setSelectedDate: (date: string) => void;
@@ -37,7 +32,6 @@ export const useTodoStore = create<StoreState>()(
   persist(
     (set) => ({
       todos: [],
-      habits: [],
       theme: 'pink',
       selectedDate: todayStr(),
 
@@ -62,33 +56,10 @@ export const useTodoStore = create<StoreState>()(
           todos: s.todos.map((t) => (t.id === id ? { ...t, text } : t)),
         })),
 
-      addHabit: (name) =>
-        set((s) => ({
-          habits: [
-            ...s.habits,
-            { id: uid(), name, createdAt: Date.now(), completions: {} },
-          ],
-        })),
-
-      toggleHabitDate: (id, date) =>
-        set((s) => ({
-          habits: s.habits.map((h) =>
-            h.id === id
-              ? {
-                  ...h,
-                  completions: { ...h.completions, [date]: !h.completions[date] },
-                }
-              : h
-          ),
-        })),
-
-      deleteHabit: (id) =>
-        set((s) => ({ habits: s.habits.filter((h) => h.id !== id) })),
-
       setTheme: (theme) => set({ theme }),
       setSelectedDate: (date) => set({ selectedDate: date }),
     }),
-    { name: 'pretty-todo-storage' }
+    { name: 'todo-storage' }
   )
 );
 
