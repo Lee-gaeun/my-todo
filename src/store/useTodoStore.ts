@@ -23,6 +23,7 @@ interface StoreState {
   cycleTodoStatus: (id: string) => void;
   deleteTodo: (id: string) => void;
   editTodo: (id: string, text: string) => void;
+  moveTodo: (id: string, period: Period) => void;
 
   setTheme: (theme: ThemeName) => void;
   setSelectedDate: (date: string) => void;
@@ -66,6 +67,13 @@ export const useTodoStore = create<StoreState>()(
       editTodo: (id, text) =>
         set((s) => ({
           todos: s.todos.map((t) => (t.id === id ? { ...t, text } : t)),
+        })),
+
+      moveTodo: (id, period) =>
+        set((s) => ({
+          todos: s.todos.map((t) =>
+            t.id === id && t.period !== period ? { ...t, period, time: undefined } : t
+          ),
         })),
 
       setTheme: (theme) => set({ theme }),

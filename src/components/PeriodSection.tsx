@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { useDroppable } from '@dnd-kit/core';
 import type { Period, Todo } from '../types';
 import { TodoItem } from './TodoItem';
 import { CountBadge } from './CountBadge';
@@ -25,9 +26,13 @@ export function PeriodSection({
 }) {
   const done = todos.filter((t) => t.status === 'done').length;
   const sorted = useMemo(() => sortTodos(todos), [todos]);
+  const { setNodeRef, isOver } = useDroppable({ id: period });
 
   return (
-    <div className={`period-section period-section--${period}`}>
+    <div
+      ref={setNodeRef}
+      className={`period-section period-section--${period} ${isOver ? 'is-drop-target' : ''}`}
+    >
       <div className="period-section__header">
         <h3 className="period-section__title">
           <span className="period-section__icon">
@@ -45,7 +50,9 @@ export function PeriodSection({
           ))}
         </ul>
       ) : (
-        <p className="period-section__empty">아직 할 일이 없어요</p>
+        <p className="period-section__empty">
+          {isOver ? '여기로 놓기' : '아직 할 일이 없어요'}
+        </p>
       )}
     </div>
   );

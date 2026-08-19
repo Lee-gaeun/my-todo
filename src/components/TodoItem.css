@@ -28,6 +28,15 @@
   border-bottom: none;
 }
 
+.todo-item.is-dragging {
+  background: var(--white);
+  box-shadow: var(--shadow-pop);
+  border-radius: var(--radius-sm);
+  border-bottom-color: transparent;
+  opacity: 0.96;
+  cursor: grabbing;
+}
+
 .todo-item__check {
   flex-shrink: 0;
   width: 25px;
@@ -169,6 +178,31 @@
   color: #fff;
   background: #e0798f;
   transform: scale(1.08);
+}
+
+.todo-item__grip {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: transparent;
+  color: var(--text-faint);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  touch-action: none;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.todo-item__grip:hover {
+  color: var(--primary-dark);
+  background: var(--primary-soft);
+}
+
+.todo-item__grip:active {
+  cursor: grabbing;
 }
 
 @media (max-width: 360px) {

@@ -109,6 +109,19 @@ export function ChevronRightIcon({ size = 16, className }: IconProps) {
   );
 }
 
+export function GripIcon({ size = 14, className }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="currentColor">
+      <circle cx="9" cy="6" r="1.6" />
+      <circle cx="15" cy="6" r="1.6" />
+      <circle cx="9" cy="12" r="1.6" />
+      <circle cx="15" cy="12" r="1.6" />
+      <circle cx="9" cy="18" r="1.6" />
+      <circle cx="15" cy="18" r="1.6" />
+    </svg>
+  );
+}
+
 export function PeriodIcon({ period, size, className }: { period: Period } & IconProps) {
   if (period === 'am') return <SunIcon size={size} className={className} />;
   if (period === 'pm') return <MoonIcon size={size} className={className} />;
