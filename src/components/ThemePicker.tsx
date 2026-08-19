@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { THEMES } from '../types';
 import { useTodoStore } from '../store/useTodoStore';
+import { CheckIcon, PaletteIcon } from './icons';
 import './ThemePicker.css';
 
 export function ThemePicker() {
@@ -25,9 +26,9 @@ export function ThemePicker() {
         className="theme-picker__toggle"
         onClick={() => setOpen((o) => !o)}
         aria-label="테마 선택"
-        style={{ background: current.swatch }}
+        style={{ color: current.swatch, borderColor: current.swatch }}
       >
-        🎨
+        <PaletteIcon size={18} />
       </button>
       {open && (
         <div className="theme-picker__panel">
@@ -44,7 +45,7 @@ export function ThemePicker() {
                 }}
                 title={t.label}
               >
-                {theme === t.name && <span className="theme-picker__check">✓</span>}
+                {theme === t.name && <CheckIcon size={13} className="theme-picker__check" />}
               </button>
             ))}
           </div>

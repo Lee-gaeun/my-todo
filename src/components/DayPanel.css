@@ -4,23 +4,55 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 10px;
-  margin: 22px 0 12px;
+  margin: 26px 4px 14px;
 }
 
 .day-panel__date {
   margin: 0;
-  font-size: 19px;
+  font-size: 20px;
   font-weight: 800;
+  letter-spacing: -0.015em;
 }
 
-.day-panel__columns {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
+.day-panel__card {
+  background: var(--white);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-soft);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
 }
 
-@media (max-width: 640px) {
-  .day-panel__columns {
-    grid-template-columns: 1fr;
+.day-panel__divider {
+  height: 1px;
+  margin: 18px 0;
+  background: linear-gradient(to right, transparent, var(--divider-color) 12%, var(--divider-color) 88%, transparent);
+}
+
+@media (max-width: 360px) {
+  .day-panel__date {
+    font-size: 17px;
+  }
+
+  .day-panel__card {
+    padding: 15px;
+  }
+
+  .day-panel__divider {
+    margin: 13px 0;
+  }
+}
+
+/* The compact calendar bar already shows the selected date here, so drop
+   the duplicate heading and keep just the count badge. */
+@media (max-width: 430px) {
+  .day-panel__date {
+    display: none;
+  }
+
+  .day-panel__header {
+    justify-content: flex-end;
+    margin-top: 12px;
   }
 }

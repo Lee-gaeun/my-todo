@@ -3,6 +3,7 @@ import { useTodoStore } from './store/useTodoStore';
 import { ThemePicker } from './components/ThemePicker';
 import { CalendarView } from './components/CalendarView';
 import { DayPanel } from './components/DayPanel';
+import { CheckIcon } from './components/icons';
 import './App.css';
 
 function App() {
@@ -15,7 +16,12 @@ function App() {
   return (
     <div className="app">
       <header className="app__header">
-        <h1 className="app__logo">Todo</h1>
+        <div className="app__brand">
+          <span className="app__mark" aria-hidden="true">
+            <CheckIcon size={16} />
+          </span>
+          <h1 className="app__logo">Todo</h1>
+        </div>
         <ThemePicker />
       </header>
 

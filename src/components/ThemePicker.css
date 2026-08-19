@@ -3,39 +3,58 @@
 }
 
 .theme-picker__toggle {
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
-  border: 2px solid var(--white);
-  box-shadow: var(--shadow-soft);
-  font-size: 18px;
+  border: 1.5px solid;
+  background: var(--white);
+  box-shadow: var(--shadow-xs);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.15s ease;
+  transition: transform 0.2s var(--ease-spring), box-shadow 0.2s ease;
 }
 
 .theme-picker__toggle:hover {
-  transform: scale(1.06);
+  transform: scale(1.08) rotate(-8deg);
+  box-shadow: var(--shadow-lift);
+}
+
+.theme-picker__toggle:active {
+  transform: scale(0.94);
+}
+
+@media (max-width: 360px) {
+  .theme-picker__toggle {
+    width: 37px;
+    height: 37px;
+  }
+
+  .theme-picker__panel {
+    top: 46px;
+    min-width: 180px;
+  }
 }
 
 .theme-picker__panel {
   position: absolute;
-  top: 54px;
+  top: 52px;
   right: 0;
   background: var(--white);
+  border: 1px solid var(--card-border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-pop);
   padding: 14px;
   min-width: 200px;
   z-index: 50;
-  animation: pop-in 0.15s ease;
+  animation: pop-in 0.18s var(--ease-out);
+  transform-origin: top right;
 }
 
 @keyframes pop-in {
   from {
     opacity: 0;
-    transform: translateY(-6px) scale(0.97);
+    transform: translateY(-6px) scale(0.94);
   }
   to {
     opacity: 1;
@@ -45,8 +64,8 @@
 
 .theme-picker__title {
   margin: 0 0 10px;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 700;
   color: var(--text-soft);
 }
 
@@ -63,11 +82,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.15s ease;
+  transition: transform 0.15s var(--ease-spring);
 }
 
 .theme-picker__swatch:hover {
-  transform: scale(1.12);
+  transform: scale(1.15);
 }
 
 .theme-picker__swatch.is-active {
@@ -76,6 +95,5 @@
 
 .theme-picker__check {
   color: #fff;
-  font-size: 14px;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.35));
 }

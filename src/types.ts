@@ -1,13 +1,30 @@
-export type Period = 'am' | 'pm';
+export type Period = 'none' | 'am' | 'pm';
+
+export const PERIODS: { value: Period; label: string }[] = [
+  { value: 'none', label: '종일' },
+  { value: 'am', label: '오전' },
+  { value: 'pm', label: '오후' },
+];
 
 export type ThemeName = 'yellow' | 'green' | 'sky' | 'purple' | 'pink';
+
+export type TodoStatus = 'todo' | 'in-progress' | 'done';
+
+export const STATUS_ORDER: TodoStatus[] = ['todo', 'in-progress', 'done'];
+
+export const STATUS_LABEL: Record<TodoStatus, string> = {
+  todo: '시작 전',
+  'in-progress': '진행중',
+  done: '완료',
+};
 
 export interface Todo {
   id: string;
   date: string; // YYYY-MM-DD
   period: Period;
   text: string;
-  done: boolean;
+  time?: string; // HH:mm, optional
+  status: TodoStatus;
   createdAt: number;
 }
 

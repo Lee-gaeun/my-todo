@@ -1,9 +1,27 @@
 .todo-item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 9px 4px;
-  border-bottom: 1px solid #f4efe9;
+  gap: 11px;
+  padding: 10px 8px;
+  border-radius: var(--radius-sm);
+  border-bottom: 1px solid var(--divider-color);
+  transition: background 0.15s ease;
+  animation: item-in 0.25s var(--ease-out);
+}
+
+@keyframes item-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.todo-item:hover {
+  background: var(--field-bg);
 }
 
 .todo-item:last-child {
@@ -12,55 +30,135 @@
 
 .todo-item__check {
   flex-shrink: 0;
-  width: 22px;
-  height: 22px;
+  width: 25px;
+  height: 25px;
   border-radius: 50%;
   border: 2px solid var(--primary);
-  background: transparent;
+  background: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.15s ease, transform 0.1s ease;
+  transition: background 0.15s ease, transform 0.15s var(--ease-spring), border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.todo-item__check:hover {
+  box-shadow: 0 0 0 5px rgba(var(--primary-rgb), 0.14);
 }
 
 .todo-item__check:active {
-  transform: scale(0.9);
+  transform: scale(0.88);
+}
+
+.todo-item.is-in-progress .todo-item__check {
+  border-color: var(--primary);
+  background: var(--primary-soft);
 }
 
 .todo-item.is-done .todo-item__check {
-  background: var(--primary);
+  background: linear-gradient(150deg, var(--primary), var(--primary-dark));
+  border-color: transparent;
+  animation: check-pop 0.3s var(--ease-spring);
+}
+
+@keyframes check-pop {
+  0% {
+    transform: scale(0.7);
+  }
+  60% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 
 .todo-item__check-mark {
   color: #fff;
-  font-size: 12px;
+}
+
+.todo-item__check-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.todo-item__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.todo-item__time {
+  font-size: 11px;
   font-weight: 700;
+  color: var(--primary-dark);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
 }
 
 .todo-item__text {
-  flex: 1;
   font-size: 14px;
   word-break: break-word;
   transition: color 0.15s ease;
 }
 
+.todo-item.is-in-progress .todo-item__text {
+  color: var(--primary-dark);
+  font-weight: 600;
+}
+
 .todo-item.is-done .todo-item__text {
-  color: var(--text-soft);
+  color: var(--text-faint);
   text-decoration: line-through;
+}
+
+.todo-item.is-done .todo-item__time {
+  color: var(--text-faint);
+  text-decoration: line-through;
+}
+
+.todo-item__status {
+  flex-shrink: 0;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text-soft);
+  background: var(--field-bg);
+  border: 1px solid var(--field-border);
+  border-radius: 999px;
+  padding: 4px 10px;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.todo-item.is-in-progress .todo-item__status {
+  color: var(--on-primary);
+  background: var(--primary-soft);
+  border-color: transparent;
+}
+
+.todo-item.is-done .todo-item__status {
+  color: #fff;
+  background: var(--primary-dark);
+  border-color: transparent;
 }
 
 .todo-item__delete {
   flex-shrink: 0;
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   border: none;
   background: transparent;
-  color: #d8d2cb;
-  font-size: 17px;
+  color: var(--text-faint);
   border-radius: 50%;
-  line-height: 1;
-  opacity: 0.4;
-  transition: opacity 0.15s ease, color 0.15s ease, background 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.55;
+  transition: opacity 0.15s ease, color 0.15s ease, background 0.15s ease, transform 0.15s ease;
 }
 
 .todo-item:hover .todo-item__delete {
@@ -69,5 +167,12 @@
 
 .todo-item__delete:hover {
   color: #fff;
-  background: #e6708a;
+  background: #e0798f;
+  transform: scale(1.08);
+}
+
+@media (max-width: 360px) {
+  .todo-item__status {
+    display: none;
+  }
 }
