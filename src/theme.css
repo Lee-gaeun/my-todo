@@ -1,0 +1,55 @@
+:root {
+  --text-strong: #3a3634;
+  --text-soft: #8a8078;
+  --white: #ffffff;
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
+  --shadow-soft: 0 8px 24px -8px rgba(60, 40, 30, 0.16);
+  --shadow-pop: 0 12px 32px -10px rgba(60, 40, 30, 0.24);
+}
+
+[data-theme='yellow'] {
+  --bg-grad-a: #fffbea;
+  --bg-grad-b: #fff0bd;
+  --primary: #ffc93c;
+  --primary-dark: #e8a916;
+  --primary-soft: #fff3cc;
+  --on-primary: #5a4300;
+}
+
+[data-theme='green'] {
+  --bg-grad-a: #f6fbef;
+  --bg-grad-b: #e1f4c9;
+  --primary: #9ed968;
+  --primary-dark: #6fb63b;
+  --primary-soft: #e7f6d6;
+  --on-primary: #2c4a12;
+}
+
+[data-theme='sky'] {
+  --bg-grad-a: #f0f9ff;
+  --bg-grad-b: #d4edff;
+  --primary: #6fbfef;
+  --primary-dark: #3a9bd6;
+  --primary-soft: #dcf1ff;
+  --on-primary: #0d3a57;
+}
+
+[data-theme='purple'] {
+  --bg-grad-a: #f9f4ff;
+  --bg-grad-b: #ead9fb;
+  --primary: #b992e3;
+  --primary-dark: #9463cd;
+  --primary-soft: #eee0fa;
+  --on-primary: #3a1d57;
+}
+
+[data-theme='pink'] {
+  --bg-grad-a: #fff5f7;
+  --bg-grad-b: #ffdce6;
+  --primary: #f599b2;
+  --primary-dark: #e0658c;
+  --primary-soft: #ffe3ea;
+  --on-primary: #5c1229;
+}

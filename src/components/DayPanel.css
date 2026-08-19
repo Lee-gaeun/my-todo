@@ -1,0 +1,26 @@
+.day-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0 12px;
+}
+
+.day-panel__date {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.day-panel__columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 640px) {
+  .day-panel__columns {
+    grid-template-columns: 1fr;
+  }
+}
