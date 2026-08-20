@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useTodoStore } from './store/useTodoStore';
 import { ThemePicker } from './components/ThemePicker';
 import { CalendarView } from './components/CalendarView';
+import { HabitsSection } from './components/HabitsSection';
 import { DayPanel } from './components/DayPanel';
 import { CheckIcon } from './components/icons';
 import './App.css';
@@ -28,6 +29,7 @@ function App() {
       <main className="app__main">
         <div className="app__calendar-layout">
           <CalendarView />
+          <HabitsSection />
           <DayPanel />
         </div>
       </main>

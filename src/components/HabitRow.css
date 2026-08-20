@@ -1,0 +1,161 @@
+.habit-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 8px;
+  border-radius: var(--radius-sm);
+  border-bottom: 1px solid var(--divider-color);
+  transition: background 0.15s ease;
+}
+
+.habit-row:hover {
+  background: var(--field-bg);
+}
+
+.habit-row:last-child {
+  border-bottom: none;
+}
+
+/* check kind */
+
+.habit-row__check {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--primary);
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  transition: background 0.15s ease, transform 0.15s var(--ease-spring), box-shadow 0.15s ease;
+}
+
+.habit-row__check:hover {
+  box-shadow: 0 0 0 5px rgba(var(--primary-rgb), 0.14);
+}
+
+.habit-row__check:active {
+  transform: scale(0.88);
+}
+
+.habit-row__check.is-done {
+  background: linear-gradient(150deg, var(--primary), var(--primary-dark));
+  border-color: transparent;
+  animation: habit-check-pop 0.3s var(--ease-spring);
+}
+
+@keyframes habit-check-pop {
+  0% {
+    transform: scale(0.7);
+  }
+  60% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.habit-row__name {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  color: var(--text-strong);
+  transition: color 0.15s ease;
+}
+
+.habit-row__name.is-done {
+  color: var(--text-faint);
+  text-decoration: line-through;
+}
+
+/* counter (cup) kind */
+
+.habit-row--counter {
+  flex-wrap: wrap;
+}
+
+.habit-row__cups {
+  display: flex;
+  flex: 1;
+  gap: 7px;
+}
+
+.habit-row__cup {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border: none;
+  background: transparent;
+  color: var(--field-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s ease, background 0.15s ease, transform 0.15s var(--ease-spring);
+}
+
+.habit-row__cup:hover {
+  background: var(--field-bg);
+}
+
+.habit-row__cup.is-filled {
+  color: var(--primary);
+  animation: habit-check-pop 0.25s var(--ease-spring);
+}
+
+.habit-row__cup:active {
+  transform: scale(0.85);
+}
+
+.habit-row__count {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-soft);
+  font-variant-numeric: tabular-nums;
+  background: var(--field-bg);
+  border: 1px solid var(--field-border);
+  border-radius: 999px;
+  padding: 4px 9px;
+}
+
+/* shared */
+
+.habit-row__delete {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border: none;
+  background: transparent;
+  color: var(--text-faint);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.55;
+  transition: opacity 0.15s ease, color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+}
+
+.habit-row:hover .habit-row__delete {
+  opacity: 1;
+}
+
+.habit-row__delete:hover {
+  color: #fff;
+  background: #e0798f;
+  transform: scale(1.08);
+}
+
+@media (max-width: 360px) {
+  .habit-row__cups {
+    gap: 5px;
+  }
+
+  .habit-row__cup {
+    width: 34px;
+    height: 34px;
+  }
+}

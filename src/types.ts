@@ -28,6 +28,17 @@ export interface Todo {
   createdAt: number;
 }
 
+export type HabitKind = 'check' | 'counter';
+
+export interface Habit {
+  id: string;
+  name: string;
+  kind: HabitKind;
+  target?: number; // only for 'counter' kind
+  createdAt: number;
+  progress: Record<string, number>; // date -> value (0/1 for check, 0..target for counter)
+}
+
 export const THEMES: { name: ThemeName; label: string; swatch: string }[] = [
   { name: 'yellow', label: '노랑', swatch: '#FFD34D' },
   { name: 'green', label: '연두', swatch: '#A9D96C' },

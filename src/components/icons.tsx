@@ -122,6 +122,33 @@ export function GripIcon({ size = 14, className }: IconProps) {
   );
 }
 
+export function RepeatIcon({ size = 15, className }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" className={className} {...base}>
+      <path d="M3 11a9 9 0 0 1 15.5-6.3L21 7" />
+      <path d="M21 2v5h-5" />
+      <path d="M21 13a9 9 0 0 1-15.5 6.3L3 17" />
+      <path d="M3 22v-5h5" />
+    </svg>
+  );
+}
+
+export function CupIcon({ filled, size = 22, className }: { filled: boolean } & IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" className={className}>
+      <path
+        d="M6 7.2h12l-1.35 12.1a2 2 0 0 1-2 1.8H9.35a2 2 0 0 1-2-1.8L6 7.2z"
+        fill={filled ? 'currentColor' : 'none'}
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path d="M5.2 7.2h13.6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 export function PeriodIcon({ period, size, className }: { period: Period } & IconProps) {
   if (period === 'am') return <SunIcon size={size} className={className} />;
   if (period === 'pm') return <MoonIcon size={size} className={className} />;
